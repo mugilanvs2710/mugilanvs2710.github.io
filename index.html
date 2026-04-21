@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mugilan V S — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070F;--surface:#0D0D1C;--card:#111120;--card-h:#161628;
+  --border:rgba(255,255,255,0.06);--ba:rgba(0,229,255,0.22);
+  --accent:#00E5FF;--ad:rgba(0,229,255,0.1);
+  --accent2:#FF5C35;--a2d:rgba(255,92,53,0.1);
+  --text:#E4E4F0;--muted:#6E6E88;--dim:#3E3E55;
+  --danger:#FF3355;--success:#00FF88;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--surface)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+.mono{font-family:'JetBrains Mono','Courier New',monospace}
+.grid-bg{background-image:linear-gradient(rgba(0,229,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.025) 1px,transparent 1px);background-size:60px 60px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scan{0%{top:-2px}100%{top:100%}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(0,229,255,0.35)}100%{box-shadow:0 0 0 10px rgba(0,229,255,0)}}
+.afu{animation:fadeUp 0.65s ease forwards;opacity:0}
+.cursor-blink{display:inline-block;animation:blink 1s step-end infinite}
+section{padding:80px 0;position:relative}
+.container{max-width:1080px;margin:0 auto;padding:0 48px}
+.sec-label{font-family:'JetBrains Mono','Courier New',monospace;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-label::after{content:'';flex:1;max-width:50px;height:1px;background:var(--accent);opacity:0.4}
+.sec-title{font-family:'Syne','Georgia',serif;font-size:clamp(26px,3.5vw,40px);font-weight:800;line-height:1.1;margin-bottom:44px}
+.card{background:var(--card);border:1px solid var(--border);padding:26px;position:relative;transition:border-color 0.3s,background 0.3s,transform 0.3s;overflow:hidden}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform 0.3s}
+.card:hover{border-color:var(--ba);background:var(--card-h);transform:translateY(-3px)}
+.card:hover::before{transform:scaleY(1)}
+.tag{display:inline-block;background:var(--ad);border:1px solid var(--ba);color:var(--accent);padding:3px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.05em;border-radius:2px}
+.btn-primary{background:var(--accent);color:#000;border:none;padding:12px 28px;font-family:'Syne','Georgia',serif;font-weight:700;font-size:13px;letter-spacing:0.06em;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:all 0.2s;text-transform:uppercase}
+.btn-primary:hover{background:#fff;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(0,229,255,0.35);padding:9px 20px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;transition:all 0.2s;letter-spacing:0.05em}
+.btn-ghost:hover{background:var(--ad)}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
+.form-input,.form-textarea{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:9px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;border-radius:2px}
+.form-input:focus,.form-textarea:focus{border-color:var(--accent)}
+.form-textarea{min-height:90px;resize:vertical}
+.admin-controls{display:none;position:absolute;top:8px;right:8px;gap:4px;z-index:20}
+.admin-mode .editable-item:hover .admin-controls{display:flex}
+.ctrl-btn{width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;border-radius:2px;transition:all 0.2s}
+.ctrl-edit{background:var(--ad);border:1px solid var(--ba);color:var(--accent)}
+.ctrl-edit:hover{background:rgba(0,229,255,0.22)}
+.ctrl-delete{background:rgba(255,51,85,0.08);border:1px solid rgba(255,51,85,0.28);color:var(--danger)}
+.ctrl-delete:hover{background:rgba(255,51,85,0.22)}
+.admin-badge{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,92,53,0.12);border-bottom:1px solid rgba(255,92,53,0.35);text-align:center;padding:7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent2);letter-spacing:0.15em}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.18s ease}
+.modal{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--accent);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:30px;animation:fadeUp 0.22s ease;border-radius:2px}
+.modal-title{font-family:'Syne','Georgia',serif;font-size:18px;font-weight:700;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between}
+.modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:0;transition:color 0.2s}
+.modal-close:hover{color:var(--text)}
+.tag-input-row{display:flex;gap:8px;margin-top:8px}
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag-item-edit{display:flex;align-items:center;gap:4px;background:var(--ad);border:1px solid var(--ba);padding:3px 8px 3px 10px;border-radius:2px}
+.tag-item-edit span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent)}
+.tag-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;line-height:1;padding:0;transition:color 0.2s}
+.tag-remove:hover{color:var(--danger)}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,7,15,0.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:62px;display:flex;align-items:center;padding:0 48px;gap:24px}
+.nav-logo{font-family:'Syne','Georgia',serif;font-weight:800;font-size:17px;color:var(--text);text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;margin:0 auto;list-style:none}
+.nav-links a{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.fab{position:fixed;bottom:26px;right:26px;z-index:150;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all 0.3s;border:none}
+.fab-locked{background:var(--surface);border:1px solid var(--border) !important;color:var(--muted);animation:pulseRing 2.5s infinite}
+.fab-locked:hover{border-color:var(--accent) !important;color:var(--accent)}
+.fab-unlocked{background:var(--accent2);color:#fff}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;padding-top:62px}
+.hero-scan{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0.25;animation:scan 7s linear infinite}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--ad);border:1px solid var(--ba);padding:7px 15px;margin-bottom:22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;color:var(--accent)}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulseRing 1.8s infinite}
+.hero-name{font-family:'Syne','Georgia',serif;font-size:clamp(46px,7vw,86px);font-weight:800;line-height:1.0;letter-spacing:-0.02em;margin-bottom:14px}
+.hero-title{font-family:'JetBrains Mono',monospace;font-size:clamp(13px,1.7vw,17px);color:var(--muted);margin-bottom:18px;letter-spacing:0.03em}
+.hero-tagline{font-size:clamp(14px,1.5vw,16px);color:var(--muted);max-width:540px;line-height:1.75;margin-bottom:36px}
+.hero-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-slink{display:flex;align-items:center;gap:7px;color:var(--muted);text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:12px;transition:color 0.2s;padding:8px 0}
+.hero-slink:hover{color:var(--accent)}
+.timeline{position:relative;padding-left:0}
+.timeline::before{content:'';position:absolute;left:18px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.ti{padding-left:52px;position:relative;margin-bottom:32px}
+.tdot{position:absolute;left:11px;top:20px;width:15px;height:15px;border:2px solid var(--accent);background:var(--bg);border-radius:50%}
+.tdot.active{background:var(--accent)}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:14px;flex-wrap:wrap}
+.exp-role{font-family:'Syne','Georgia',serif;font-weight:700;font-size:16px;color:var(--text)}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.exp-org{font-weight:600;color:var(--accent);font-size:13px;margin-bottom:2px}
+.exp-loc{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:12px}
+.exp-bullets{list-style:none}
+.exp-bullets li{color:var(--muted);font-size:14px;padding:3px 0 3px 16px;position:relative}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:10px;top:5px}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.pfeat{grid-column:1/-1}
+.proj-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
+.proj-title{font-family:'Syne','Georgia',serif;font-weight:700;font-size:18px;margin-bottom:10px}
+.proj-desc{color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:14px}
+.proj-results{list-style:none;margin:10px 0}
+.proj-results li{font-size:13px;color:var(--muted);padding:2px 0 2px 14px;position:relative}
+.proj-results li::before{content:'→';position:absolute;left:0;color:var(--accent2);font-size:11px}
+.proj-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.proj-link{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;text-decoration:none;margin-top:12px;transition:color 0.2s}
+.proj-link:hover{color:#fff}
+.feat-badge{background:var(--accent);color:#000;font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;font-weight:600;letter-spacing:0.1em}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.skill-cat{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:11px}
+.skill-items{display:flex;flex-wrap:wrap;gap:6px}
+.awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.award-yr{font-family:'Syne','Georgia',serif;font-size:30px;font-weight:800;color:var(--accent);opacity:0.18;position:absolute;right:18px;top:14px;line-height:1;pointer-events:none}
+.award-org{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px}
+.award-title{font-family:'Syne','Georgia',serif;font-weight:700;font-size:16px;margin-bottom:7px}
+.award-desc{color:var(--muted);font-size:13px}
+.certs-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:28px}
+.cert-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);padding:13px 15px;transition:border-color 0.2s}
+.cert-item:hover{border-color:var(--ba)}
+.cert-icon{width:28px;height:28px;border-radius:2px;background:var(--ad);border:1px solid var(--ba);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.cert-name{font-weight:500;font-size:13px;line-height:1.4}
+.cert-issuer{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:2px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.contact-item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.contact-icon{width:36px;height:36px;background:var(--ad);border:1px solid var(--ba);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;border-radius:2px}
+.contact-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+.contact-value{font-size:14px;color:var(--text)}
+.contact-value a{color:var(--accent);text-decoration:none}
+.contact-value a:hover{text-decoration:underline}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-item{background:var(--card);border:1px solid var(--border);padding:18px;text-align:center;transition:border-color 0.2s}
+.stat-item:hover{border-color:var(--ba)}
+.stat-val{font-family:'Syne','Georgia',serif;font-size:26px;font-weight:800;color:var(--accent);display:block}
+.stat-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:3px;display:block}
+.add-btn{display:none;align-items:center;gap:8px;background:var(--ad);border:1px dashed var(--ba);color:var(--accent);padding:11px 20px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;transition:all 0.2s;width:100%;justify-content:center;margin-top:14px}
+.admin-mode .add-btn{display:flex}
+.add-btn:hover{background:rgba(0,229,255,0.18);border-style:solid}
+footer{border-top:1px solid var(--border);padding:28px 48px;text-align:center}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em}
+@media(max-width:768px){.container{padding:0 22px}nav{padding:0 22px}.nav-links{display:none}footer{padding:22px}.contact-grid{grid-template-columns:1fr}.hero-name{font-size:40px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+
+const PASS="MUGILAN2027";
+const KEY="portfolio-mugilan-v1";
+const genId=()=>'id_'+Math.random().toString(36).substr(2,8);
+
+const DEF={
+  hero:{
+    name:"MUGILAN V S",badge:"AIR 3 — CFD · SAEINDIA DDC 2026",
+    title:"Mechanical Design & CAE Engineer",
+    tagline:"Nationally ranked simulation engineer at the intersection of design, analysis, and automation. Department Topper · Drone Builder · Industrial Collaborator.",
+    email:"vsmugilan647@gmail.com",phone:"+91 8807319256",location:"Chennai, India",
+    linkedin:"https://linkedin.com/in/mugilan-v-s-3ab967291",github:"https://github.com/mugilanvs2710"
+  },
+  about:{
+    text:"I'm a pre-final year Mechanical Engineering student at St. Joseph's College of Engineering, Chennai — Department Topper for 5 consecutive semesters with a CGPA of 9.36/10.\n\nI compete nationally in drone design engineering with SAEINDIA, intern at global OEMs, and build Python automation tools that solve real industrial problems. From CNC milling drone airframes to collaborating with Stellantis Chennai engineers on production-ready CAD automation tools — I bring an engineer's discipline to every problem I touch.",
+    stats:[
+      {id:"st1",value:"9.36",label:"CGPA / 10.0"},
+      {id:"st2",value:"AIR 3",label:"CFD · SAEINDIA 2026"},
+      {id:"st3",value:"5×",label:"Department Topper"},
+      {id:"st4",value:"3+",label:"Industry Collabs"}
+    ]
+  },
+  experience:[
+    {id:"e1",role:"Team CAE Analyst & Fabrication Lead",org:"SAEINDIA — Aces High Aerosquad (DDC 2025 & 2026)",period:"Oct 2024 – Present",location:"Chennai, Tamil Nadu",active:true,
+     bullets:["Ranked AIR 3 in CFD nationally (104+ teams, 2026) and AIR 9 (85+ teams, 2025) — only team achieving top-10 CFD in consecutive years","Spearheaded ANSYS explicit dynamic and CFD simulations on micro-class drone fuselage and tail section","Improved structural integrity by 14% and reduced aerodynamic drag by 9% through simulation-driven design","Fabricated drone airframe using 3D printing (FDM), CNC milling, and CNC laser cutting"]},
+    {id:"e2",role:"Student Intern — Quality Audit",org:"BMW India Private Limited",period:"Sep 2025 – Oct 2025",location:"Chengalpattu, Tamil Nadu",active:false,
+     bullets:["Verified automotive components against BMW global manufacturing and assembly standards","Applied GD&T-driven inspection practices on live production components","Gained exposure to global OEM quality audit frameworks and tolerance verification workflows"]},
+    {id:"e3",role:"Undergraduate Student Intern — Maintenance Division",org:"NLC India Ltd",period:"May 2025 – Jul 2025",location:"Neyveli, Tamil Nadu",active:false,
+     bullets:["Worked within Maintenance and Reconditioning Division for Surface Mining Equipment","Inspected Bucket Wheel Excavator (BWE – Siemens 1400L), MTC, and Spreader units","Acquired practical knowledge of Siemens automation controls and hydraulic drive systems"]}
+  ],
+  projects:[
+    {id:"p1",title:"Auto Tolerance Application Tool for Siemens NX",subtitle:"Industry Collaboration · Stellantis Chennai",
+     description:"Engineered a precision-driven CAD automation tool in collaboration with and under guidance of Stellantis Chennai engineers as part of a Stellantis internal innovation hackathon. Autonomously applies ISO/ASME-compliant tolerances to 3D models via the NXOpen API.",
+     tools:["Python","NXOpen API","SolidWorks","ASME Y14.5","ISO 2768","GD&T"],
+     results:[">90% reduction in manual annotation effort","3× faster tolerance compliance verification","Validated against Stellantis production standards"],
+     link:"https://github.com/mugilanvs2710",featured:true},
+    {id:"p2",title:"NX Geometric Feature Extractor",subtitle:"Open Source · GitHub",
+     description:"Python tool using NXOpen API to automatically analyse 3D CAD models and extract every geometric feature — type, exact location, and dimensions — saved to structured TXT and CSV reports. Diagnostic-first methodology, all APIs verified against NX 2506.",
+     tools:["Python","NXOpen API","B-Rep Analysis","CSV","TXT Output"],
+     results:["Detects holes, fillets, chamfers, planar faces, bosses","Works on native .prt AND STEP/IGES imports","One-click NX Journal execution — no dependencies"],
+     link:"https://github.com/mugilanvs2710/NX-GeoFeature-Extractor-V1-25.03.26-release",featured:false},
+    {id:"p3",title:"Metamaterial-Enhanced Wind Turbine",subtitle:"CAE Research · ANSYS · SolidWorks",
+     description:"Conceived and simulated an innovative metamaterial integration concept for wind turbine blades to suppress structural vibration and extend operational fatigue life.",
+     tools:["ANSYS FEA","SolidWorks","Modal Analysis","Explicit Dynamics"],
+     results:["7% increase in projected operational lifespan","Significant resonance dampening under turbulent conditions","Formal innovation concept dossier produced"],
+     link:"",featured:false},
+    {id:"p4",title:"IoT & AI/ML Food Freshness Monitor",subtitle:"Electromechanical System · Python · IoT",
+     description:"Designed and deployed a complete electromechanical system integrating Python-based ML classification with IoT sensor data for real-time produce freshness categorisation. Built and commissioned end-to-end independently.",
+     tools:["Python","ML","NodeMCU ESP8266","ThingsBoard","IoT Sensors"],
+     results:["Real-time Fresh / Spoiling / Spoiled classification","Live telemetry to ThingsBoard cloud dashboard","Full prototype built, tested, and validated"],
+     link:"",featured:false}
+  ],
+  skills:[
+    {id:"s1",category:"CAD & Design",items:["Siemens NX","SolidWorks","Fusion 360","AutoCAD 2D","Sheet Metal Design","GD&T Drafting"]},
+    {id:"s2",category:"Simulation & CAE",items:["ANSYS Structural","ANSYS Modal","Explicit Dynamics","CFD Analysis","SolidWorks Flow Simulation"]},
+    {id:"s3",category:"Fabrication",items:["3D Printing (FDM)","CNC Milling","CNC Laser Cutting","Fixture Design","Drone Airframe Build"]},
+    {id:"s4",category:"Programming",items:["Python","NXOpen API","C","Embedded C (NodeMCU)","Java"]},
+    {id:"s5",category:"Standards",items:["GD&T (ASME Y14.5)","ISO 2768","BMW Global Mfg Standards"]},
+    {id:"s6",category:"Industrial",items:["Quality Audit","Process Optimisation","CAD Automation","IoT Integration","Technical Documentation"]}
+  ],
+  awards:[
+    {id:"a1",title:"Best CFD Analysis — AIR 3",org:"SAEINDIA DDC 2026",desc:"Ranked 3rd nationally in CFD performance among 104+ participating institutions at the SAEINDIA National Drone Design Challenge.",year:"2026"},
+    {id:"a2",title:"Best CFD Analysis — AIR 9",org:"SAEINDIA DDC 2025",desc:"Ranked 9th nationally in CFD performance among 85+ teams. Top-10 CFD ranking in consecutive years — a unique achievement.",year:"2025"},
+    {id:"a3",title:"Hackathon Runner-Up",org:"L&T Techgium 2025",desc:"2nd place nationally in the Renewable Resources track at L&T's National Level Innovation Hackathon, competing among 200+ teams from top engineering institutes across India.",year:"2025"}
+  ],
+  certifications:[
+    {id:"c1",title:"Autodesk Certified User: Fusion 360",issuer:"Autodesk"},
+    {id:"c2",title:"Product Design & Development",issuer:"NPTEL — IIT Roorkee"},
+    {id:"c3",title:"Basics of Welding Science & Technology",issuer:"NPTEL — IIT Madras"},
+    {id:"c4",title:"Python for Data Science",issuer:"IBM — Coursera"},
+    {id:"c5",title:"Crash Course on Python",issuer:"Google — Coursera"}
+  ]
+};
+
+function EditModal({config,onClose}){
+  const [form,setForm]=useState(config.data);
+  const [ti,setTi]=useState({});
+  const set=(k,v)=>setForm(f=>({...f,[k]:v}));
+  const addTag=(k)=>{const v=(ti[k]||'').trim();if(!v)return;set(k,[...(form[k]||[]),v]);setTi(t=>({...t,[k]:''}))};
+  const remTag=(k,i)=>set(k,form[k].filter((_,j)=>j!==i));
+  return(
+    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal">
+        <div className="modal-title">
+          <span>{config.title}</span>
+          <button className="modal-close" onClick={onClose}>✕</button>
+        </div>
+        {config.fields.map(f=>(
+          <div className="form-group" key={f.key}>
+            <label className="form-label">{f.label}</label>
+            {f.type==='text'&&<input className="form-input" value={form[f.key]||''} onChange={e=>set(f.key,e.target.value)}/>}
+            {f.type==='textarea'&&<textarea className="form-textarea" value={form[f.key]||''} onChange={e=>set(f.key,e.target.value)} rows={4}/>}
+            {f.type==='checkbox'&&(
+              <label style={{display:'flex',alignItems:'center',gap:'8px',cursor:'pointer'}}>
+                <input type="checkbox" checked={!!form[f.key]} onChange={e=>set(f.key,e.target.checked)}/>
+                <span style={{fontSize:'13px',color:'var(--muted)'}}>{f.checkLabel||'Enabled'}</span>
+              </label>
+            )}
+            {(f.type==='tags'||f.type==='list')&&(
+              <div>
+                <div className="tag-list">
+                  {(form[f.key]||[]).map((item,i)=>(
+                    <div className="tag-item-edit" key={i}>
+                      <span>{item}</span>
+                      <button className="tag-remove" onClick={()=>remTag(f.key,i)}>✕</button>
+                    </div>
+                  ))}
+                </div>
+                <div className="tag-input-row">
+                  <input className="form-input" style={{flex:1}} placeholder="Add item + Enter..." value={ti[f.key]||''} onChange={e=>setTi(t=>({...t,[f.key]:e.target.value}))} onKeyDown={e=>e.key==='Enter'&&(e.preventDefault(),addTag(f.key))}/>
+                  <button className="btn-ghost" onClick={()=>addTag(f.key)}>+ Add</button>
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+        <div style={{display:'flex',gap:'10px',justifyContent:'flex-end',marginTop:'6px'}}>
+          <button className="btn-ghost" onClick={onClose}>Cancel</button>
+          <button className="btn-primary" onClick={()=>config.onSave(form)}>Save Changes</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PwdModal({onSubmit,onClose}){
+  const [pwd,setPwd]=useState('');const[err,setErr]=useState(false);
+  const go=()=>{if(pwd===PASS){onSubmit();setErr(false)}else{setErr(true);setPwd('')}};
+  return(
+    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal" style={{maxWidth:'370px'}}>
+        <div className="modal-title"><span>Admin Access</span><button className="modal-close" onClick={onClose}>✕</button></div>
+        <p style={{color:'var(--muted)',fontSize:'13px',marginBottom:'18px'}}>Enter your admin password to unlock editing mode.</p>
+        <div className="form-group">
+          <label className="form-label">Password</label>
+          <input className="form-input" type="password" value={pwd} onChange={e=>setPwd(e.target.value)} onKeyDown={e=>e.key==='Enter'&&go()} autoFocus placeholder="Enter password..."/>
+          {err&&<p style={{color:'var(--danger)',fontSize:'12px',marginTop:'6px',fontFamily:'JetBrains Mono,monospace'}}>Incorrect password.</p>}
+        </div>
+        <div style={{display:'flex',gap:'10px',justifyContent:'flex-end'}}>
+          <button className="btn-ghost" onClick={onClose}>Cancel</button>
+          <button className="btn-primary" onClick={go}>Unlock</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ShareModal({onClose}){
+  const[copied,setCopied]=useState(false);
+  const url=window.location.href;
+  const copy=()=>{try{navigator.clipboard.writeText(url).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),2000)})}catch(e){alert(url)}};
+  return(
+    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal" style={{maxWidth:'440px'}}>
+        <div className="modal-title"><span>Share Portfolio</span><button className="modal-close" onClick={onClose}>✕</button></div>
+        <p style={{color:'var(--muted)',fontSize:'13px',marginBottom:'14px'}}>This link is <strong style={{color:'var(--accent)'}}>read-only</strong> for anyone who visits. Admin editing requires your password.</p>
+        <div style={{background:'var(--card)',border:'1px solid var(--border)',padding:'11px 13px',fontFamily:'JetBrains Mono,monospace',fontSize:'11px',color:'var(--muted)',marginBottom:'14px',wordBreak:'break-all',borderRadius:'2px'}}>{url}</div>
+        <button className="btn-primary" onClick={copy} style={{width:'100%'}}>{copied?'✓  Copied!':'Copy Link'}</button>
+      </div>
+    </div>
+  );
+}
+
+function Ctrl({onEdit,onDelete}){
+  return(
+    <div className="admin-controls">
+      {onEdit&&<button className="ctrl-btn ctrl-edit" onClick={onEdit} title="Edit">✏</button>}
+      {onDelete&&<button className="ctrl-btn ctrl-delete" onClick={onDelete} title="Delete">✕</button>}
+    </div>
+  );
+}
+
+function Portfolio(){
+  const[data,setData]=useState(DEF);
+  const[isAdmin,setIsAdmin]=useState(false);
+  const[modal,setModal]=useState(null);
+  const[showPwd,setShowPwd]=useState(false);
+  const[showShare,setShowShare]=useState(false);
+  const[active,setActive]=useState('hero');
+
+  useEffect(()=>{
+    try{const s=localStorage.getItem(KEY);if(s)setData(JSON.parse(s))}catch(e){}
+  },[]);
+  useEffect(()=>{
+    try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+  },[data]);
+  useEffect(()=>{
+    const secs=['hero','about','experience','projects','skills','awards','contact'];
+    const obs=new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting&&setActive(e.target.id)),{rootMargin:'-40% 0px -40% 0px'});
+    secs.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+    return()=>obs.disconnect();
+  },[]);
+
+  const upd=(path,val)=>setData(d=>{const n=JSON.parse(JSON.stringify(d));const keys=path.split('.');let o=n;for(let i=0;i<keys.length-1;i++)o=o[keys[i]];o[keys[keys.length-1]]=val;return n});
+  const open=(cfg)=>setModal(cfg);
+  const close=()=>setModal(null);
+
+  const eHero=()=>open({title:'Edit Hero',data:{...data.hero},fields:[
+    {key:'name',label:'Name',type:'text'},{key:'title',label:'Title',type:'text'},
+    {key:'tagline',label:'Tagline',type:'textarea'},{key:'badge',label:'Badge',type:'text'},
+    {key:'email',label:'Email',type:'text'},{key:'phone',label:'Phone',type:'text'},
+    {key:'location',label:'Location',type:'text'},{key:'linkedin',label:'LinkedIn URL',type:'text'},
+    {key:'github',label:'GitHub URL',type:'text'}
+  ],onSave:(d)=>{upd('hero',d);close()}});
+
+  const eAbout=()=>open({title:'Edit About Text',data:{text:data.about.text},fields:[{key:'text',label:'About Text',type:'textarea'}],onSave:(d)=>{upd('about.text',d.text);close()}});
+  const eStat=(s)=>open({title:'Edit Stat',data:{...s},fields:[{key:'value',label:'Value',type:'text'},{key:'label',label:'Label',type:'text'}],onSave:(d)=>{setData(p=>({...p,about:{...p.about,stats:p.about.stats.map(x=>x.id===s.id?{...x,...d}:x)}}));close()}});
+
+  const eExp=(e)=>open({title:'Edit Experience',data:{...e},fields:[
+    {key:'role',label:'Role',type:'text'},{key:'org',label:'Organisation',type:'text'},
+    {key:'period',label:'Period',type:'text'},{key:'location',label:'Location',type:'text'},
+    {key:'bullets',label:'Bullet Points',type:'list'}
+  ],onSave:(d)=>{setData(p=>({...p,experience:p.experience.map(x=>x.id===e.id?{...x,...d}:x)}));close()}});
+  const aExp=()=>open({title:'Add Experience',data:{id:genId(),role:'',org:'',period:'',location:'',active:false,bullets:[]},fields:[
+    {key:'role',label:'Role',type:'text'},{key:'org',label:'Organisation',type:'text'},
+    {key:'period',label:'Period',type:'text'},{key:'location',label:'Location',type:'text'},
+    {key:'bullets',label:'Bullet Points',type:'list'}
+  ],onSave:(d)=>{setData(p=>({...p,experience:[...p.experience,d]}));close()}});
+  const dExp=(id)=>{if(window.confirm('Delete this experience?'))setData(p=>({...p,experience:p.experience.filter(x=>x.id!==id)}))};
+
+  const eProj=(proj)=>open({title:'Edit Project',data:{...proj},fields:[
+    {key:'title',label:'Title',type:'text'},{key:'subtitle',label:'Subtitle',type:'text'},
+    {key:'description',label:'Description',type:'textarea'},{key:'tools',label:'Tools',type:'tags'},
+    {key:'results',label:'Key Results',type:'list'},{key:'link',label:'Link URL',type:'text'},
+    {key:'featured',label:'Featured',type:'checkbox',checkLabel:'Show as featured (full-width)'}
+  ],onSave:(d)=>{setData(p=>({...p,projects:p.projects.map(x=>x.id===proj.id?{...x,...d}:x)}));close()}});
+  const aProj=()=>open({title:'Add Project',data:{id:genId(),title:'',subtitle:'',description:'',tools:[],results:[],link:'',featured:false},fields:[
+    {key:'title',label:'Title',type:'text'},{key:'subtitle',label:'Subtitle',type:'text'},
+    {key:'description',label:'Description',type:'textarea'},{key:'tools',label:'Tools',type:'tags'},
+    {key:'results',label:'Key Results',type:'list'},{key:'link',label:'Link URL',type:'text'},
+    {key:'featured',label:'Featured',type:'checkbox'}
+  ],onSave:(d)=>{setData(p=>({...p,projects:[...p.projects,d]}));close()}});
+  const dProj=(id)=>{if(window.confirm('Delete this project?'))setData(p=>({...p,projects:p.projects.filter(x=>x.id!==id)}))};
+
+  const eSkill=(s)=>open({title:'Edit Skill Category',data:{...s},fields:[{key:'category',label:'Category',type:'text'},{key:'items',label:'Skills',type:'tags'}],onSave:(d)=>{setData(p=>({...p,skills:p.skills.map(x=>x.id===s.id?{...x,...d}:x)}));close()}});
+  const aSkill=()=>open({title:'Add Skill Category',data:{id:genId(),category:'',items:[]},fields:[{key:'category',label:'Category',type:'text'},{key:'items',label:'Skills',type:'tags'}],onSave:(d)=>{setData(p=>({...p,skills:[...p.skills,d]}));close()}});
+  const dSkill=(id)=>{if(window.confirm('Delete?'))setData(p=>({...p,skills:p.skills.filter(x=>x.id!==id)}))};
+
+  const eAward=(a)=>open({title:'Edit Award',data:{...a},fields:[{key:'title',label:'Title',type:'text'},{key:'org',label:'Org',type:'text'},{key:'desc',label:'Description',type:'textarea'},{key:'year',label:'Year',type:'text'}],onSave:(d)=>{setData(p=>({...p,awards:p.awards.map(x=>x.id===a.id?{...x,...d}:x)}));close()}});
+  const aAward=()=>open({title:'Add Award',data:{id:genId(),title:'',org:'',desc:'',year:''},fields:[{key:'title',label:'Title',type:'text'},{key:'org',label:'Org',type:'text'},{key:'desc',label:'Description',type:'textarea'},{key:'year',label:'Year',type:'text'}],onSave:(d)=>{setData(p=>({...p,awards:[...p.awards,d]}));close()}});
+  const dAward=(id)=>{if(window.confirm('Delete?'))setData(p=>({...p,awards:p.awards.filter(x=>x.id!==id)}))};
+
+  const eCert=(c)=>open({title:'Edit Certification',data:{...c},fields:[{key:'title',label:'Title',type:'text'},{key:'issuer',label:'Issuer',type:'text'}],onSave:(d)=>{setData(p=>({...p,certifications:p.certifications.map(x=>x.id===c.id?{...x,...d}:x)}));close()}});
+  const aCert=()=>open({title:'Add Certification',data:{id:genId(),title:'',issuer:''},fields:[{key:'title',label:'Title',type:'text'},{key:'issuer',label:'Issuer',type:'text'}],onSave:(d)=>{setData(p=>({...p,certifications:[...p.certifications,d]}));close()}});
+  const dCert=(id)=>{if(window.confirm('Delete?'))setData(p=>({...p,certifications:p.certifications.filter(x=>x.id!==id)}))};
+
+  const{hero,about,experience,projects,skills,awards,certifications}=data;
+  const navTop=isAdmin?'33px':'0';
+  const secTop=isAdmin?'33px':'0';
+
+  return(
+    <div className={isAdmin?'admin-mode':''}>
+      {isAdmin&&<div className="admin-badge">⚡  ADMIN MODE ACTIVE — Hover any item to edit or delete</div>}
+
+      <nav style={{top:navTop}}>
+        <a href="#hero" className="nav-logo">MVS<span>.</span></a>
+        <ul className="nav-links">
+          {['about','experience','projects','skills','awards','contact'].map(s=>(
+            <li key={s}><a href={'#'+s} className={active===s?'active':''}>{s}</a></li>
+          ))}
+        </ul>
+        <div className="nav-actions">
+          <button className="btn-ghost" onClick={()=>setShowShare(true)} style={{padding:'7px 13px',fontSize:'11px'}}>Share ↗</button>
+          {isAdmin&&<button className="btn-ghost" onClick={()=>{if(window.confirm('Reset ALL data to defaults?')){setData(DEF);localStorage.setItem(KEY,JSON.stringify(DEF))}}} style={{padding:'7px 13px',fontSize:'11px',borderColor:'rgba(255,92,53,0.4)',color:'var(--accent2)'}}>Reset</button>}
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section id="hero" className="hero grid-bg" style={{marginTop:secTop}}>
+        <div className="hero-scan"/>
+        <div className="container" style={{position:'relative',zIndex:1}}>
+          <div className="afu" style={{animationDelay:'0.1s'}}>
+            <div className="hero-badge"><span className="hero-dot"/><span className="mono">{hero.badge}</span></div>
+          </div>
+          <div className="afu" style={{animationDelay:'0.2s'}}>
+            <h1 className="hero-name">
+              {hero.name.split(' ').map((p,i)=><span key={i} style={i>0?{color:'var(--accent)'}:{}}>{i>0?' ':''}{p}</span>)}
+            </h1>
+          </div>
+          <div className="afu" style={{animationDelay:'0.3s'}}>
+            <p className="hero-title mono">{hero.title}<span className="cursor-blink">_</span></p>
+          </div>
+          <div className="afu" style={{animationDelay:'0.4s'}}>
+            <p className="hero-tagline">{hero.tagline}</p>
+          </div>
+          <div className="hero-links afu" style={{animationDelay:'0.5s'}}>
+            <a href={'mailto:'+hero.email} className="btn-primary">Get In Touch</a>
+            <a href={hero.github} target="_blank" rel="noopener noreferrer" className="hero-slink"><span className="mono">github</span> ↗</a>
+            <a href={hero.linkedin} target="_blank" rel="noopener noreferrer" className="hero-slink"><span className="mono">linkedin</span> ↗</a>
+          </div>
+        </div>
+        {isAdmin&&<button onClick={eHero} style={{position:'absolute',top:'90px',right:'48px',zIndex:10}} className="btn-ghost">✏ Edit Hero</button>}
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" style={{background:'var(--surface)'}}>
+        <div className="container">
+          <p className="sec-label">About</p>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'56px',alignItems:'start'}}>
+            <div>
+              {about.text.split('\n\n').map((para,i)=>(
+                <p key={i} style={{color:'var(--muted)',lineHeight:1.8,marginBottom:i<about.text.split('\n\n').length-1?'18px':0,fontSize:'15px'}}>{para}</p>
+              ))}
+              {isAdmin&&<button className="btn-ghost" onClick={eAbout} style={{fontSize:'11px',padding:'6px 13px',marginTop:'14px'}}>✏ Edit About</button>}
+            </div>
+            <div className="stats-grid">
+              {about.stats.map(s=>(
+                <div key={s.id} className="stat-item editable-item" style={{position:'relative'}}>
+                  <span className="stat-val">{s.value}</span>
+                  <span className="stat-lbl">{s.label}</span>
+                  {isAdmin&&<Ctrl onEdit={()=>eStat(s)}/>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE */}
+      <section id="experience">
+        <div className="container">
+          <p className="sec-label">Experience</p>
+          <h2 className="sec-title">Where I've Worked</h2>
+          <div className="timeline">
+            {experience.map(e=>(
+              <div key={e.id} className="ti editable-item" style={{position:'relative'}}>
+                <div className={'tdot'+(e.active?' active':'')}/>
+                <div className="card">
+                  <div className="exp-header">
+                    <div>
+                      <p className="exp-role">{e.role}</p>
+                      <p className="exp-org">{e.org}</p>
+                      <p className="exp-loc mono">{e.location}</p>
+                    </div>
+                    <span className="exp-period mono">{e.period}</span>
+                  </div>
+                  <ul className="exp-bullets">{e.bullets.map((b,i)=><li key={i}>{b}</li>)}</ul>
+                </div>
+                {isAdmin&&<Ctrl onEdit={()=>eExp(e)} onDelete={()=>dExp(e.id)}/>}
+              </div>
+            ))}
+          </div>
+          {isAdmin&&<button className="add-btn" onClick={aExp}>+ Add Experience</button>}
+        </div>
+      </section>
+
+      {/* PROJECTS */}
+      <section id="projects" style={{background:'var(--surface)'}}>
+        <div className="container">
+          <p className="sec-label">Projects</p>
+          <h2 className="sec-title">What I've Built</h2>
+          <div className="projects-grid">
+            {projects.map(p=>(
+              <div key={p.id} className={'card editable-item'+(p.featured?' pfeat':'')} style={{position:'relative'}}>
+                <p className="proj-sub mono">{p.subtitle}</p>
+                <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'8px'}}>
+                  <h3 className="proj-title" style={{marginBottom:0}}>{p.title}</h3>
+                  {p.featured&&<span className="feat-badge">FEATURED</span>}
+                </div>
+                <p className="proj-desc">{p.description}</p>
+                <ul className="proj-results">{p.results.map((r,i)=><li key={i}>{r}</li>)}</ul>
+                <div className="proj-tools">{p.tools.map((t,i)=><span key={i} className="tag">{t}</span>)}</div>
+                {p.link&&<a href={p.link} target="_blank" rel="noopener noreferrer" className="proj-link">View on GitHub ↗</a>}
+                {isAdmin&&<Ctrl onEdit={()=>eProj(p)} onDelete={()=>dProj(p.id)}/>}
+              </div>
+            ))}
+          </div>
+          {isAdmin&&<button className="add-btn" onClick={aProj}>+ Add Project</button>}
+        </div>
+      </section>
+
+      {/* SKILLS */}
+      <section id="skills">
+        <div className="container">
+          <p className="sec-label">Skills</p>
+          <h2 className="sec-title">What I Work With</h2>
+          <div className="skills-grid">
+            {skills.map(s=>(
+              <div key={s.id} className="card editable-item" style={{position:'relative'}}>
+                <p className="skill-cat">{s.category}</p>
+                <div className="skill-items">{s.items.map((item,i)=><span key={i} className="tag">{item}</span>)}</div>
+                {isAdmin&&<Ctrl onEdit={()=>eSkill(s)} onDelete={()=>dSkill(s.id)}/>}
+              </div>
+            ))}
+          </div>
+          {isAdmin&&<button className="add-btn" onClick={aSkill}>+ Add Skill Category</button>}
+        </div>
+      </section>
+
+      {/* AWARDS */}
+      <section id="awards" style={{background:'var(--surface)'}}>
+        <div className="container">
+          <p className="sec-label">Recognition</p>
+          <h2 className="sec-title">Awards & Achievements</h2>
+          <div className="awards-grid">
+            {awards.map(a=>(
+              <div key={a.id} className="card editable-item" style={{position:'relative',overflow:'hidden'}}>
+                <span className="award-yr">{a.year}</span>
+                <p className="award-org">{a.org}</p>
+                <p className="award-title">{a.title}</p>
+                <p className="award-desc">{a.desc}</p>
+                {isAdmin&&<Ctrl onEdit={()=>eAward(a)} onDelete={()=>dAward(a.id)}/>}
+              </div>
+            ))}
+          </div>
+          {isAdmin&&<button className="add-btn" onClick={aAward}>+ Add Award</button>}
+
+          <div style={{marginTop:'56px'}}>
+            <p className="sec-label" style={{marginBottom:'4px'}}>Certifications</p>
+            <div className="certs-list">
+              {certifications.map(c=>(
+                <div key={c.id} className="cert-item editable-item" style={{position:'relative'}}>
+                  <div className="cert-icon">◈</div>
+                  <div><p className="cert-name">{c.title}</p><p className="cert-issuer">{c.issuer}</p></div>
+                  {isAdmin&&<Ctrl onEdit={()=>eCert(c)} onDelete={()=>dCert(c.id)}/>}
+                </div>
+              ))}
+            </div>
+            {isAdmin&&<button className="add-btn" onClick={aCert}>+ Add Certification</button>}
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact">
+        <div className="container">
+          <p className="sec-label">Contact</p>
+          <h2 className="sec-title" style={{marginBottom:'10px'}}>Let's Connect</h2>
+          <p style={{color:'var(--muted)',maxWidth:'480px',marginBottom:'44px',fontSize:'15px'}}>Open to internship opportunities, research collaborations, and engineering conversations.</p>
+          <div className="contact-grid">
+            <div>
+              {[{icon:'✉',label:'Email',val:hero.email,href:'mailto:'+hero.email},{icon:'◎',label:'Phone',val:hero.phone,href:'tel:'+hero.phone},{icon:'◈',label:'Location',val:hero.location,href:null}].map(i=>(
+                <div key={i.label} className="contact-item">
+                  <div className="contact-icon">{i.icon}</div>
+                  <div><p className="contact-label mono">{i.label}</p><p className="contact-value">{i.href?<a href={i.href}>{i.val}</a>:i.val}</p></div>
+                </div>
+              ))}
+            </div>
+            <div>
+              {[{icon:'⊞',label:'LinkedIn',val:'mugilan-v-s-3ab967291',href:hero.linkedin},{icon:'◉',label:'GitHub',val:'mugilanvs2710',href:hero.github}].map(i=>(
+                <div key={i.label} className="contact-item">
+                  <div className="contact-icon">{i.icon}</div>
+                  <div><p className="contact-label mono">{i.label}</p><p className="contact-value"><a href={i.href} target="_blank" rel="noopener noreferrer">{i.val} ↗</a></p></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p className="footer-txt">MUGILAN V S · MECHANICAL ENGINEER · CHENNAI, INDIA · {new Date().getFullYear()}</p>
+      </footer>
+
+      <button className={'fab '+(isAdmin?'fab-unlocked':'fab-locked')} onClick={()=>isAdmin?setIsAdmin(false):setShowPwd(true)} title={isAdmin?'Lock Admin':'Unlock Admin'}>
+        {isAdmin?'🔓':'🔒'}
+      </button>
+
+      {showPwd&&<PwdModal onSubmit={()=>{setIsAdmin(true);setShowPwd(false)}} onClose={()=>setShowPwd(false)}/>}
+      {modal&&<EditModal config={modal} onClose={close}/>}
+      {showShare&&<ShareModal onClose={()=>setShowShare(false)}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Portfolio/>);
+</script>
+</body>
+</html>
